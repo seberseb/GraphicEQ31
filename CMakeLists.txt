@@ -22,8 +22,8 @@ juce_add_plugin(GraphicEQ31
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 target_sources(GraphicEQ31 PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    PluginProcessor.cpp
+    PluginEditor.cpp)
 
 target_compile_definitions(GraphicEQ31 PUBLIC
     JUCE_WEB_BROWSER=0
