@@ -1,8 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
-project(GraphicEQ31 VERSION 1.0.0)
+project(GraphicEQ31 VERSION 2.0.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64")
+
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13")
+# Runtime estatico en Windows: el plugin no depende de instalar Visual C++ Redistributable
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 include(FetchContent)
 FetchContent_Declare(JUCE
