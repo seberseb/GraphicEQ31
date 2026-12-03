@@ -11,11 +11,32 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
       - name: Build
         run: cmake --build build --config Release --parallel
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $v = Get-ChildItem -Path build -Recurse -Directory -Filter *.vst3 | Select-Object -First 1
+          Write-Host "Bundle: $($v.FullName)"
+          Compress-Archive -Path $v.FullName -DestinationPath GraphicEQ31-Windows.zip
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          V=$(find build -type d -name "*.vst3" | head -n 1)
+          echo "Bundle: $V"
+          chmod -R +x "$V/Contents/MacOS" || true
+          codesign --force --deep -s - "$V"
+          ditto -c -k --keepParent "$V" GraphicEQ31-macOS.zip
+
       - uses: actions/upload-artifact@v4
         with:
-          name: GraphicEQ31-${{ matrix.os }}
-          path: build/GraphicEQ31_artefacts/**/VST3/**
+          name: GraphicEQ31-${{ runner.os }}
+          path: GraphicEQ31-*.zip
+          compression-level: 0
